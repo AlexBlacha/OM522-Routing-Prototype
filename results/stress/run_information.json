@@ -1,0 +1,28 @@
+{
+  "order": [
+    "all scenarios saved",
+    "nominal plans constructed and independently checked",
+    "saved scenarios reloaded",
+    "each fixed plan executed and independently verified"
+  ],
+  "scenario_manifest_sha256": "ba3e9b23d36f7cb97654225f90128c9d4877b1677b27f722427341c6c8be8a8c",
+  "plan_sha256": {
+    "baseline": "733ebe4e9a655ccd61ee7f837aae464700a4bb9cfe862437e8fa1c9343fdbd5e",
+    "improved": "eaefcce8b2203038e0da98911a7e97819f2b384d6461191d2709f68d9ef89786"
+  },
+  "nominal_plans_pass_independent_checker": true,
+  "scenario_executions": 60,
+  "all_execution_calculations_independently_verified": true,
+  "percentile_definition": "sort n values; linearly interpolate at index (n-1)*0.90",
+  "failed_days_included_in_all_statistics": true,
+  "replanning": "none; assignments, order and departures remain fixed",
+  "secondary_measure": "vehicle count is constant within each method because its plan is fixed",
+  "primary_measure_caveat": "a common positive factor preserves the ranking of total travel; violations assess timing robustness",
+  "scenario_assumptions": {
+    "seed": 522,
+    "count": 30,
+    "population_mean_factor": 1.1,
+    "coefficient_of_variation": 0.15,
+    "assumption_status": "illustrative assumption; no observed traffic data were supplied"
+  }
+}

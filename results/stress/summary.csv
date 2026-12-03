@@ -1,0 +1,3 @@
+method,scenarios,mean_total_travel_time,p90_total_travel_time,mean_vehicles_used,p90_vehicles_used,mean_waiting_time,p90_waiting_time,mean_total_violations,p90_total_violations,scenarios_with_violations,total_late_services,total_late_returns,worst_total_violations
+baseline,30,1905.404661619101,2151.5192813383983,11.0,11.0,2118.249704847193,2206.9436121886806,1.0666666666666667,3.0,14,17,15,4
+improved,30,1239.943670728414,1400.1029645213443,8.0,8.0,2006.0073582079908,2104.3924468402943,0.16666666666666666,1.0,5,5,0,1

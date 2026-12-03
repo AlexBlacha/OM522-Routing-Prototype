@@ -1,0 +1,5 @@
+instance,max_evaluations,total_travel_time,vehicles_used,waiting_time,service_time,customers_served,evaluations,stop_reason,computation_seconds,independent_check
+development_medium,30000,1167.546,8,2050.234,550.0,45,30000,evaluation_limit,0.10610479200840928,PASS
+development_medium,200000,1095.472,8,2097.121,550.0,45,52906,no_improving_relocate_or_exchange,0.19043649999366608,PASS
+development_large,30000,3200.921,23,5777.549,1483.0,120,30000,evaluation_limit,0.10561412500101142,PASS
+development_large,200000,2987.722,21,5429.179,1483.0,120,200000,evaluation_limit,0.7116208749939688,PASS

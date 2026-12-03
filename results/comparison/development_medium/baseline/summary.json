@@ -3,7 +3,7 @@
   "instance": "development_medium",
   "status": "feasible",
   "reason": "Every customer assigned by the published rule.",
-  "computation_seconds": 0.00044183293357491493,
+  "computation_seconds": 0.00047466599789913744,
   "runtime_definition": "route construction plus improvement; excludes input loading, export and independent checking",
   "max_evaluations": null,
   "time_limit_seconds": 480.0,
@@ -19,5 +19,5 @@
     "customers_served": 45
   },
   "independent_check": "PASS",
-  "total_elapsed_seconds": 0.011572124902158976
+  "total_elapsed_seconds": 0.011061458004405722
 }

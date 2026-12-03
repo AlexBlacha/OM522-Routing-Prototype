@@ -3,7 +3,7 @@
   "instance": "hand_checkable",
   "status": "feasible",
   "reason": "Every customer assigned by the published rule.",
-  "computation_seconds": 2.5791814550757408e-05,
+  "computation_seconds": 2.8125010430812836e-05,
   "runtime_definition": "route construction plus improvement; excludes input loading, export and independent checking",
   "max_evaluations": null,
   "time_limit_seconds": 480.0,
@@ -19,5 +19,5 @@
     "customers_served": 6
   },
   "independent_check": "PASS",
-  "total_elapsed_seconds": 0.0038566249422729015
+  "total_elapsed_seconds": 0.003077000001212582
 }

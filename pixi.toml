@@ -1,7 +1,7 @@
 [workspace]
 name = "om522-routing-prototype"
-version = "0.1.0"
-description = "An explainable delivery routing prototype for OM 522, option 3"
+version = "1.0.0"
+description = "Delivery routing and fixed-plan traffic experiments for OM 522, option 3"
 channels = ["conda-forge"]
 platforms = ["osx-arm64", "osx-64", "linux-64", "win-64"]
 
@@ -19,7 +19,9 @@ test = "python -m unittest discover -s tests -v"
 app = "marimo edit app.py"
 present = "marimo run app.py"
 notebook-check = "marimo check app.py"
-export = "marimo export html app.py -o results/prototype.html"
+export = "marimo export html app.py -o results/final.html"
 comparison = "python -m routing.cli compare data results/comparison"
-reproduce = { depends-on = ["comparison", "export"] }
+stress = "python -m routing.cli stress"
+experiment = "python -m routing.cli experiment data results"
+reproduce = { cmd = "marimo export html app.py -o results/final.html", depends-on = ["experiment"] }
 demo = "python -m routing.cli demo"

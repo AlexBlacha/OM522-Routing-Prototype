@@ -1,0 +1,23 @@
+{
+  "method": "improved",
+  "instance": "development_large",
+  "status": "feasible",
+  "reason": "Retained a feasible plan after 79 improving moves.",
+  "computation_seconds": 0.7116208749939688,
+  "runtime_definition": "route construction plus improvement; excludes input loading, export and independent checking",
+  "max_evaluations": 200000,
+  "time_limit_seconds": 480.0,
+  "evaluations": 200000,
+  "accepted_moves": 79,
+  "stop_reason": "evaluation_limit",
+  "randomization": "none",
+  "metrics": {
+    "total_travel_time": 2987.722,
+    "vehicles_used": 21,
+    "waiting_time": 5429.179,
+    "service_time": 1483.0,
+    "customers_served": 120
+  },
+  "independent_check": "PASS",
+  "total_elapsed_seconds": 0.761235541998758
+}

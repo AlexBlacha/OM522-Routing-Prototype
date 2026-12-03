@@ -14,7 +14,7 @@ import unittest
 from routing.checker import check_decision, check_file
 from routing.cli import main, solve_instance
 from routing.data import Customer, InputError, Instance, Vehicle, load_instance
-from routing.methods import export_decision, improve_routes, nearest_feasible_neighbor
+from routing.methods import DEFAULT_EVALUATIONS, export_decision, improve_routes, nearest_feasible_neighbor
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -164,7 +164,7 @@ class RoutingTests(unittest.TestCase):
         second = improve_routes(instance)
         self.assertEqual(first.plan, second.plan)
         self.assertEqual(first.evaluations, second.evaluations)
-        self.assertLessEqual(first.evaluations, 30000)
+        self.assertLessEqual(first.evaluations, DEFAULT_EVALUATIONS)
         report = check_decision(instance, export_decision(instance, first.plan))
         self.assertTrue(report["feasible"], report["violations"])
         self.assertLessEqual(report["metrics"]["total_travel_time"], reference["metrics"]["total_travel_time"])

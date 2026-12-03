@@ -11,6 +11,7 @@ from .data import Instance
 
 
 TOLERANCE = 1e-8
+DEFAULT_EVALUATIONS = 200000
 
 
 @dataclass
@@ -99,7 +100,7 @@ def nearest_feasible_neighbor(instance: Instance) -> MethodResult:
     return MethodResult(plan, "Every customer assigned by the published rule.")
 
 
-def improve_routes(instance: Instance, max_evaluations=30000, deadline=None) -> MethodResult:
+def improve_routes(instance: Instance, max_evaluations=DEFAULT_EVALUATIONS, deadline=None) -> MethodResult:
     """Deterministic variable-neighborhood descent on travel minutes.
 
 After any accepted move, restart relocation from the beginning. Try exchanges

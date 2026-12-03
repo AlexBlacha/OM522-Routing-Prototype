@@ -1,0 +1,34 @@
+[
+  {
+    "method": "baseline",
+    "scenarios": 30,
+    "mean_total_travel_time": 1905.404661619101,
+    "p90_total_travel_time": 2151.5192813383983,
+    "mean_vehicles_used": 11.0,
+    "p90_vehicles_used": 11.0,
+    "mean_waiting_time": 2118.249704847193,
+    "p90_waiting_time": 2206.9436121886806,
+    "mean_total_violations": 1.0666666666666667,
+    "p90_total_violations": 3.0,
+    "scenarios_with_violations": 14,
+    "total_late_services": 17,
+    "total_late_returns": 15,
+    "worst_total_violations": 4
+  },
+  {
+    "method": "improved",
+    "scenarios": 30,
+    "mean_total_travel_time": 1239.943670728414,
+    "p90_total_travel_time": 1400.1029645213443,
+    "mean_vehicles_used": 8.0,
+    "p90_vehicles_used": 8.0,
+    "mean_waiting_time": 2006.0073582079908,
+    "p90_waiting_time": 2104.3924468402943,
+    "mean_total_violations": 0.16666666666666666,
+    "p90_total_violations": 1.0,
+    "scenarios_with_violations": 5,
+    "total_late_services": 5,
+    "total_late_returns": 0,
+    "worst_total_violations": 1
+  }
+]

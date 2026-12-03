@@ -3,9 +3,9 @@
   "instance": "development_small",
   "status": "feasible",
   "reason": "Retained a feasible plan after 10 improving moves.",
-  "computation_seconds": 0.00530391582287848,
+  "computation_seconds": 0.005201499996474013,
   "runtime_definition": "route construction plus improvement; excludes input loading, export and independent checking",
-  "max_evaluations": 30000,
+  "max_evaluations": 200000,
   "time_limit_seconds": 480.0,
   "evaluations": 1445,
   "accepted_moves": 10,
@@ -19,5 +19,5 @@
     "customers_served": 15
   },
   "independent_check": "PASS",
-  "total_elapsed_seconds": 0.009116166969761252
+  "total_elapsed_seconds": 0.008948291986598633
 }

@@ -1,0 +1,19 @@
+{
+  "workflow": [
+    "save 30 scenarios",
+    "solve and independently check all 4 cases with both methods",
+    "execute fixed medium plans under the saved scenarios",
+    "independently verify all 60 executions",
+    "compare search budgets",
+    "generate tables, plots and recommendation"
+  ],
+  "all_nominal_decisions_feasible": true,
+  "max_evaluations": 200000,
+  "time_safety_cap_seconds": 480.0,
+  "computer": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.16"
+  },
+  "elapsed_seconds": 2.8395265839935746
+}

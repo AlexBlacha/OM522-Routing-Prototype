@@ -1,0 +1,210 @@
+{
+  "seed": 522,
+  "count": 30,
+  "distribution": "lognormal",
+  "population_mean_factor": 1.1,
+  "coefficient_of_variation": 0.15,
+  "log_mu": 0.08418487533691506,
+  "log_sigma": 0.149166380041951,
+  "sample_mean_factor": 1.1318807516106426,
+  "uncertain_input": "all directed travel times multiplied by one common factor per day",
+  "unchanged": [
+    "vehicle assignments",
+    "visit order",
+    "departure at shift start",
+    "demands",
+    "capacities",
+    "service times",
+    "time windows",
+    "shift ends"
+  ],
+  "assumption_status": "illustrative assumption; no observed traffic data were supplied",
+  "input_sha256": {
+    "depots.csv": "e509940fe1395737ff0f3f2c347810b6144e9596f967da6cfe7f2b3f63529afd",
+    "customers.csv": "f83b0021948d868a1a19f419946f38a946731f68be7d8e5e023c57cd5e0c293e",
+    "vehicles.csv": "c99f98184855fa1ada831af87c5679e49b0b6fb799e73568107b26e25f3d6fc7",
+    "travel_times.csv": "5d3407b732fb6ae51433f272bcba61d72f7674fcba4ab91dc50e7ade19a77820"
+  },
+  "scenarios": [
+    {
+      "scenario_id": 1,
+      "travel_factor": 0.9118088853991017,
+      "file": "scenario_001.json",
+      "sha256": "1d72f941814c77064ce8c6b09bf7e7cf7ac7dc1eb931a03f5740af619e24f546"
+    },
+    {
+      "scenario_id": 2,
+      "travel_factor": 1.3741062568755313,
+      "file": "scenario_002.json",
+      "sha256": "7f8dbc8a1219d57f0fe6ec203d757fe8960837dfad30c0e024962c4dc29a5ddb"
+    },
+    {
+      "scenario_id": 3,
+      "travel_factor": 1.1566371638543378,
+      "file": "scenario_003.json",
+      "sha256": "934c05115054d48e1ac49c20bcc4287a695e9fed10e7ac34966bac567a9d715f"
+    },
+    {
+      "scenario_id": 4,
+      "travel_factor": 1.199387108293761,
+      "file": "scenario_004.json",
+      "sha256": "b350adea93e55b1183208d5ea6987f8bec8179f16ed1809a4c121876237a4fe5"
+    },
+    {
+      "scenario_id": 5,
+      "travel_factor": 1.1045050599649713,
+      "file": "scenario_005.json",
+      "sha256": "a2e31ebe23e2ce657c16a64c9140b50759d24fed3312f73231161bd29f284410"
+    },
+    {
+      "scenario_id": 6,
+      "travel_factor": 1.1290307536662323,
+      "file": "scenario_006.json",
+      "sha256": "fef1735717dcbbb9e3b51f9255499ea62014a0821cf165ced8fbb7ed0313e41e"
+    },
+    {
+      "scenario_id": 7,
+      "travel_factor": 1.2730454002362503,
+      "file": "scenario_007.json",
+      "sha256": "30d3a2ed91561e828c149e54c19e9c7b67f783a62fab57a104d2f81cc38bc52e"
+    },
+    {
+      "scenario_id": 8,
+      "travel_factor": 1.200462175221449,
+      "file": "scenario_008.json",
+      "sha256": "22ebdd88a556be356dbbb9c235d4caffb90405914d7a9baf41f38f6c5d5a95d6"
+    },
+    {
+      "scenario_id": 9,
+      "travel_factor": 0.8807636022357098,
+      "file": "scenario_009.json",
+      "sha256": "2acdc1f85866f9052e2e222642b9f40d1717bb32d8f71fcb74e0dea4d5ae0a90"
+    },
+    {
+      "scenario_id": 10,
+      "travel_factor": 1.2435225924036002,
+      "file": "scenario_010.json",
+      "sha256": "d838f4c644a997e8421b01c6ddd201fa8210bef36e14b87c59f8022483522405"
+    },
+    {
+      "scenario_id": 11,
+      "travel_factor": 1.073169701338616,
+      "file": "scenario_011.json",
+      "sha256": "0efc5555475f4e405bf62facaa825026bf962395bf4f194f8c8bc49eec7576fe"
+    },
+    {
+      "scenario_id": 12,
+      "travel_factor": 0.9981046561556464,
+      "file": "scenario_012.json",
+      "sha256": "b4690d7763e0696b0fb60d89f3b8e0ab1667f8bf8de8e8fc9346c49e5f7ad450"
+    },
+    {
+      "scenario_id": 13,
+      "travel_factor": 1.276224881467472,
+      "file": "scenario_013.json",
+      "sha256": "1c25dd318ca53f2374e753ab57115da37ac6388cc2d28f14503c7b6f93f89119"
+    },
+    {
+      "scenario_id": 14,
+      "travel_factor": 1.0879831579004724,
+      "file": "scenario_014.json",
+      "sha256": "33f4f8bdf27171a3047604a22d07ca257dff421b546ec2fc84851dc6486eef33"
+    },
+    {
+      "scenario_id": 15,
+      "travel_factor": 1.2947953348465628,
+      "file": "scenario_015.json",
+      "sha256": "5f05e62fb376fdf8f59361fdde47f4d1d6fbbc6aa6319c626dc0c8be451e7974"
+    },
+    {
+      "scenario_id": 16,
+      "travel_factor": 1.1832939621491254,
+      "file": "scenario_016.json",
+      "sha256": "c54d39b36ba421bf147abf4eeee2d7e459f2f1c2fcfc24a44c8ad70318fdd004"
+    },
+    {
+      "scenario_id": 17,
+      "travel_factor": 1.1880836814719862,
+      "file": "scenario_017.json",
+      "sha256": "6568c587d77da2fcdf3057fcdc1101eddc756a533e69af24ee19ebf2e57d7744"
+    },
+    {
+      "scenario_id": 18,
+      "travel_factor": 1.0210211187456504,
+      "file": "scenario_018.json",
+      "sha256": "f73d06dee603bf7288f77d3b7f821c38e0a464848a96c041d2601669c49f2ab9"
+    },
+    {
+      "scenario_id": 19,
+      "travel_factor": 1.0932405827458318,
+      "file": "scenario_019.json",
+      "sha256": "84c5752aed03d612bd2b9371f7ab7f65275f35f44c944c4b93b7859a22547207"
+    },
+    {
+      "scenario_id": 20,
+      "travel_factor": 1.3501675613556001,
+      "file": "scenario_020.json",
+      "sha256": "7388ed1f6133f4387029c4f887c43c6a79e281e2e87aa1a877ca21958446598f"
+    },
+    {
+      "scenario_id": 21,
+      "travel_factor": 1.1930754281487128,
+      "file": "scenario_021.json",
+      "sha256": "5b5350e17d32da5bd8b61075181ae43823876302b8880f83d4e029c1361bf80c"
+    },
+    {
+      "scenario_id": 22,
+      "travel_factor": 1.0826945504449224,
+      "file": "scenario_022.json",
+      "sha256": "96d77a9dd5a2a4fe0d70068b6d467e5578110e9dee6f727c21006aaac25461bd"
+    },
+    {
+      "scenario_id": 23,
+      "travel_factor": 1.096918533066822,
+      "file": "scenario_023.json",
+      "sha256": "7122adfcb4f21b89edc6b778c95a074f8ac23676ae4afd0ae966eb7815cd8210"
+    },
+    {
+      "scenario_id": 24,
+      "travel_factor": 1.026782837859052,
+      "file": "scenario_024.json",
+      "sha256": "c4455311538e510ae3a6fa2f0c188b95d789b6e1c4e5e1ba8b09d6e1c69212a1"
+    },
+    {
+      "scenario_id": 25,
+      "travel_factor": 1.1551741392884896,
+      "file": "scenario_025.json",
+      "sha256": "6fd2da40282569fe2b1c88506cffe7851d83a6b24980ceddb3a14b8057e00cd2"
+    },
+    {
+      "scenario_id": 26,
+      "travel_factor": 1.1324713159657882,
+      "file": "scenario_026.json",
+      "sha256": "3601c378a043c2317dbc39ef3c1e8db6fb1756e205939057d35ecbf0fc710686"
+    },
+    {
+      "scenario_id": 27,
+      "travel_factor": 0.8769349743022674,
+      "file": "scenario_027.json",
+      "sha256": "03f262a9fa9e3ab16098221fa0ee67f2a6884e6497bef7fdc9d6b9a6dcb3ba03"
+    },
+    {
+      "scenario_id": 28,
+      "travel_factor": 1.0967771784131155,
+      "file": "scenario_028.json",
+      "sha256": "4463312e68f5cd78da9a5ea84b7459195cb0704299a8c63be061c532a6dea779"
+    },
+    {
+      "scenario_id": 29,
+      "travel_factor": 1.1617286840562817,
+      "file": "scenario_029.json",
+      "sha256": "88a1183bd56db798183c7d33d54a6b5edf9dd0e1c16d65e2296b83c01497a5e1"
+    },
+    {
+      "scenario_id": 30,
+      "travel_factor": 1.0945112704459208,
+      "file": "scenario_030.json",
+      "sha256": "d31c8776b659351a8cc9ac4f01b934ba1d6aa386057eac2a0110f17ffc516fe5"
+    }
+  ]
+}

@@ -1,43 +1,22 @@
 """Documented terminal entry points for solving, checking and comparing."""
 
 import argparse
-import csv
 import json
 import math
 from pathlib import Path
 import platform
 import shutil
 import sys
-from tempfile import NamedTemporaryFile
 from time import perf_counter
 
 from .checker import check_file
 from .data import InputError, load_instance
-from .methods import export_decision, improve_routes, nearest_feasible_neighbor
+from .files import write_csv, write_json
+from .methods import DEFAULT_EVALUATIONS, export_decision, improve_routes, nearest_feasible_neighbor
 
 
 PROFILES = ("hand_checkable", "development_small", "development_medium", "development_large")
-DEFAULT_EVALUATIONS = 30000
 DEFAULT_TIME_LIMIT = 480.0
-
-
-def write_json(path: Path, value):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(mode="w", dir=path.parent, delete=False, suffix=".tmp") as stream:
-        json.dump(value, stream, indent=2, allow_nan=False)
-        stream.write("\n")
-        temporary = Path(stream.name)
-    temporary.replace(path)
-
-
-def write_csv(path: Path, rows: list[dict]):
-    if not rows:
-        return
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def solve_instance(input_directory, output_directory, method="improved",
@@ -195,7 +174,7 @@ def _positive_number(value):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="OM 522 delivery routing prototype")
+    parser = argparse.ArgumentParser(description="OM 522 delivery routing decision tool")
     subparsers = parser.add_subparsers(dest="command", required=True)
     solve = subparsers.add_parser("solve", help="solve one instance and check its exported routes")
     solve.add_argument("input_directory", type=Path)
@@ -214,6 +193,12 @@ def main(argv=None):
     compare.add_argument("--max-evaluations", type=_positive_integer, default=DEFAULT_EVALUATIONS)
     compare.add_argument("--time-limit", type=_positive_number, default=DEFAULT_TIME_LIMIT)
     subparsers.add_parser("demo", help="run the prototype on fresh copies of two supplied cases")
+    stress = subparsers.add_parser("stress", help="save common traffic days, then execute both fixed plans")
+    stress.add_argument("input_directory", type=Path)
+    stress.add_argument("output_directory", type=Path)
+    experiment = subparsers.add_parser("experiment", help="regenerate all final comparisons and stress-test evidence")
+    experiment.add_argument("data_directory", type=Path)
+    experiment.add_argument("output_directory", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == "solve":
@@ -242,6 +227,16 @@ def main(argv=None):
             print(f"Saved comparison to {args.output_directory}")
         elif args.command == "demo":
             run_demo(Path(__file__).resolve().parents[1])
+        elif args.command == "stress":
+            from .experiments import run_stress
+            for row in run_stress(args.input_directory, args.output_directory):
+                print(f"{row['method']}: mean travel={row['mean_total_travel_time']:.3f}, "
+                      f"vehicles={row['mean_vehicles_used']:.0f}, "
+                      f"days with violations={row['scenarios_with_violations']}/{row['scenarios']}")
+        elif args.command == "experiment":
+            from .experiments import run_final
+            run_final(args.data_directory, args.output_directory)
+            print(f"Final evidence regenerated in {args.output_directory}")
     except InputError as error:
         print(f"Input error: {error}", file=sys.stderr)
         return 2

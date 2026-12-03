@@ -2,22 +2,22 @@
   "method": "improved",
   "instance": "development_medium",
   "status": "feasible",
-  "reason": "Retained a feasible plan after 55 improving moves.",
-  "computation_seconds": 0.1051701249089092,
+  "reason": "Retained a feasible plan after 66 improving moves.",
+  "computation_seconds": 0.1937376249989029,
   "runtime_definition": "route construction plus improvement; excludes input loading, export and independent checking",
-  "max_evaluations": 30000,
+  "max_evaluations": 200000,
   "time_limit_seconds": 480.0,
-  "evaluations": 30000,
-  "accepted_moves": 55,
-  "stop_reason": "evaluation_limit",
+  "evaluations": 52906,
+  "accepted_moves": 66,
+  "stop_reason": "no_improving_relocate_or_exchange",
   "randomization": "none",
   "metrics": {
-    "total_travel_time": 1167.546,
+    "total_travel_time": 1095.472,
     "vehicles_used": 8,
-    "waiting_time": 2050.234,
+    "waiting_time": 2097.121,
     "service_time": 550.0,
     "customers_served": 45
   },
   "independent_check": "PASS",
-  "total_elapsed_seconds": 0.11628629197366536
+  "total_elapsed_seconds": 0.20457770899520256
 }

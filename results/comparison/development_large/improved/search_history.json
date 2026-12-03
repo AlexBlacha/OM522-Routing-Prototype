@@ -220,5 +220,257 @@
     "travel_before": 3230.7699999999995,
     "travel_after": 3200.9209999999994,
     "saving": 29.849000000000046
+  },
+  {
+    "move": "relocate C019: V09 -> V16, position 5",
+    "travel_before": 3200.9209999999994,
+    "travel_after": 3188.7289999999994,
+    "saving": 12.192000000000007
+  },
+  {
+    "move": "relocate C103: V07 -> V09, position 7",
+    "travel_before": 3188.7289999999994,
+    "travel_after": 3185.7539999999995,
+    "saving": 2.9750000000000227
+  },
+  {
+    "move": "relocate C097: V07 -> V21, position 5",
+    "travel_before": 3185.7539999999995,
+    "travel_after": 3184.4649999999992,
+    "saving": 1.2889999999999873
+  },
+  {
+    "move": "relocate C094: V07 -> V04, position 1",
+    "travel_before": 3184.4649999999992,
+    "travel_after": 3184.0819999999994,
+    "saving": 0.38299999999998136
+  },
+  {
+    "move": "relocate C094: V04 -> V21, position 5",
+    "travel_before": 3184.0819999999994,
+    "travel_after": 3171.0109999999995,
+    "saving": 13.071000000000026
+  },
+  {
+    "move": "relocate C015: V07 -> V03, position 1",
+    "travel_before": 3171.0109999999995,
+    "travel_after": 3170.4879999999994,
+    "saving": 0.5229999999999961
+  },
+  {
+    "move": "relocate C089: V09 -> V12, position 6",
+    "travel_before": 3170.4879999999994,
+    "travel_after": 3161.533999999999,
+    "saving": 8.954000000000008
+  },
+  {
+    "move": "relocate C062: V09 -> V14, position 7",
+    "travel_before": 3161.533999999999,
+    "travel_after": 3159.311999999999,
+    "saving": 2.222000000000037
+  },
+  {
+    "move": "relocate C015: V03 -> V09, position 1",
+    "travel_before": 3159.311999999999,
+    "travel_after": 3158.427999999999,
+    "saving": 0.8839999999999861
+  },
+  {
+    "move": "relocate C103: V09 -> V18, position 9",
+    "travel_before": 3158.427999999999,
+    "travel_after": 3134.102999999999,
+    "saving": 24.32499999999999
+  },
+  {
+    "move": "relocate C112: V10 -> V10, position 4",
+    "travel_before": 3134.102999999999,
+    "travel_after": 3132.5369999999994,
+    "saving": 1.5660000000000025
+  },
+  {
+    "move": "relocate C053: V10 -> V23, position 5",
+    "travel_before": 3132.5369999999994,
+    "travel_after": 3122.4789999999994,
+    "saving": 10.057999999999993
+  },
+  {
+    "move": "relocate C022: V10 -> V06, position 5",
+    "travel_before": 3122.4789999999994,
+    "travel_after": 3114.649999999999,
+    "saving": 7.829000000000008
+  },
+  {
+    "move": "relocate C022: V06 -> V09, position 6",
+    "travel_before": 3114.649999999999,
+    "travel_after": 3112.784999999999,
+    "saving": 1.865000000000009
+  },
+  {
+    "move": "relocate C022: V09 -> V19, position 8",
+    "travel_before": 3112.784999999999,
+    "travel_after": 3109.0049999999987,
+    "saving": 3.780000000000001
+  },
+  {
+    "move": "relocate C031: V11 -> V04, position 1",
+    "travel_before": 3109.0049999999987,
+    "travel_after": 3098.7989999999986,
+    "saving": 10.205999999999989
+  },
+  {
+    "move": "relocate C008: V08 -> V11, position 7",
+    "travel_before": 3098.7989999999986,
+    "travel_after": 3098.1589999999987,
+    "saving": 0.6399999999999864
+  },
+  {
+    "move": "relocate C099: V12 -> V04, position 1",
+    "travel_before": 3098.1589999999987,
+    "travel_after": 3095.5469999999987,
+    "saving": 2.6119999999999663
+  },
+  {
+    "move": "relocate C099: V04 -> V23, position 1",
+    "travel_before": 3095.5469999999987,
+    "travel_after": 3088.6599999999985,
+    "saving": 6.8870000000000005
+  },
+  {
+    "move": "relocate C072: V12 -> V21, position 4",
+    "travel_before": 3088.6599999999985,
+    "travel_after": 3082.6739999999986,
+    "saving": 5.98599999999999
+  },
+  {
+    "move": "relocate C048: V13 -> V03, position 2",
+    "travel_before": 3082.6739999999986,
+    "travel_after": 3079.2649999999985,
+    "saving": 3.408999999999992
+  },
+  {
+    "move": "relocate C042: V03 -> V13, position 1",
+    "travel_before": 3079.2649999999985,
+    "travel_after": 3078.4759999999987,
+    "saving": 0.7889999999999873
+  },
+  {
+    "move": "relocate C048: V03 -> V08, position 1",
+    "travel_before": 3078.4759999999987,
+    "travel_after": 3064.4869999999987,
+    "saving": 13.989000000000004
+  },
+  {
+    "move": "relocate C025: V04 -> V13, position 6",
+    "travel_before": 3064.4869999999987,
+    "travel_after": 3063.902999999999,
+    "saving": 0.5840000000000032
+  },
+  {
+    "move": "relocate C054: V04 -> V04, position 3",
+    "travel_before": 3063.902999999999,
+    "travel_after": 3062.802999999999,
+    "saving": 1.1000000000000085
+  },
+  {
+    "move": "relocate C042: V13 -> V03, position 1",
+    "travel_before": 3062.802999999999,
+    "travel_after": 3060.507999999999,
+    "saving": 2.295000000000016
+  },
+  {
+    "move": "relocate C077: V13 -> V25, position 2",
+    "travel_before": 3060.507999999999,
+    "travel_after": 3059.710999999999,
+    "saving": 0.7969999999999686
+  },
+  {
+    "move": "relocate C010: V04 -> V13, position 3",
+    "travel_before": 3059.710999999999,
+    "travel_after": 3053.9019999999987,
+    "saving": 5.8089999999999975
+  },
+  {
+    "move": "relocate C120: V13 -> V23, position 5",
+    "travel_before": 3053.9019999999987,
+    "travel_after": 3051.868999999999,
+    "saving": 2.0329999999999586
+  },
+  {
+    "move": "relocate C031: V04 -> V13, position 1",
+    "travel_before": 3051.868999999999,
+    "travel_after": 3050.8169999999986,
+    "saving": 1.052000000000021
+  },
+  {
+    "move": "relocate C054: V04 -> V03, position 3",
+    "travel_before": 3050.8169999999986,
+    "travel_after": 3028.4349999999986,
+    "saving": 22.38199999999999
+  },
+  {
+    "move": "relocate C054: V03 -> V03, position 4",
+    "travel_before": 3028.4349999999986,
+    "travel_after": 3021.6609999999987,
+    "saving": 6.774000000000001
+  },
+  {
+    "move": "relocate C061: V03 -> V03, position 3",
+    "travel_before": 3021.6609999999987,
+    "travel_after": 3017.846999999999,
+    "saving": 3.814000000000007
+  },
+  {
+    "move": "relocate C054: V03 -> V25, position 5",
+    "travel_before": 3017.846999999999,
+    "travel_after": 3013.956999999999,
+    "saving": 3.8899999999999864
+  },
+  {
+    "move": "relocate C012: V03 -> V03, position 3",
+    "travel_before": 3013.956999999999,
+    "travel_after": 3013.714999999999,
+    "saving": 0.24200000000000443
+  },
+  {
+    "move": "relocate C038: V14 -> V12, position 5",
+    "travel_before": 3013.714999999999,
+    "travel_after": 3013.522999999999,
+    "saving": 0.19199999999995043
+  },
+  {
+    "move": "relocate C038: V12 -> V14, position 5",
+    "travel_before": 3013.522999999999,
+    "travel_after": 3011.4509999999987,
+    "saving": 2.0720000000000027
+  },
+  {
+    "move": "relocate C107: V14 -> V12, position 4",
+    "travel_before": 3011.4509999999987,
+    "travel_after": 3008.9299999999985,
+    "saving": 2.521000000000015
+  },
+  {
+    "move": "relocate C107: V12 -> V14, position 4",
+    "travel_before": 3008.9299999999985,
+    "travel_after": 3007.9049999999984,
+    "saving": 1.0249999999999773
+  },
+  {
+    "move": "relocate C060: V14 -> V24, position 2",
+    "travel_before": 3007.9049999999984,
+    "travel_after": 2998.182999999998,
+    "saving": 9.72199999999998
+  },
+  {
+    "move": "relocate C107: V14 -> V12, position 4",
+    "travel_before": 2998.182999999998,
+    "travel_after": 2994.503999999998,
+    "saving": 3.6789999999999736
+  },
+  {
+    "move": "relocate C009: V14 -> V14, position 5",
+    "travel_before": 2994.503999999998,
+    "travel_after": 2987.721999999998,
+    "saving": 6.782000000000011
   }
 ]

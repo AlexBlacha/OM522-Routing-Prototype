@@ -3,9 +3,9 @@
   "instance": "hand_checkable",
   "status": "feasible",
   "reason": "Retained a feasible plan after 0 improving moves.",
-  "computation_seconds": 0.00025137513875961304,
+  "computation_seconds": 0.0002557080006226897,
   "runtime_definition": "route construction plus improvement; excludes input loading, export and independent checking",
-  "max_evaluations": 30000,
+  "max_evaluations": 200000,
   "time_limit_seconds": 480.0,
   "evaluations": 57,
   "accepted_moves": 0,
@@ -19,5 +19,5 @@
     "customers_served": 6
   },
   "independent_check": "PASS",
-  "total_elapsed_seconds": 0.0029356670565903187
+  "total_elapsed_seconds": 0.0027872499922523275
 }

@@ -1,3 +1,4 @@
+✨ Pixi task (test): python -m unittest discover -s tests -v
 test_01_rule_reproduces_worked_example_decision_and_measures (test_routing.RoutingTests.test_01_rule_reproduces_worked_example_decision_and_measures) ... ok
 test_02_edge_case_reports_no_feasible_decision_and_no_stale_file (test_routing.RoutingTests.test_02_edge_case_reports_no_feasible_decision_and_no_stale_file) ... ok
 test_03_missing_required_column_rejected_with_file_and_column (test_routing.RoutingTests.test_03_missing_required_column_rejected_with_file_and_column) ... ok
@@ -11,8 +12,16 @@ test_row_order_does_not_change_decision (test_routing.RoutingTests.test_row_orde
 test_search_count_limit_retains_feasible_incumbent (test_routing.RoutingTests.test_search_count_limit_retains_feasible_incumbent) ... ok
 test_service_start_at_window_end_and_finish_after_end_are_allowed (test_routing.RoutingTests.test_service_start_at_window_end_and_finish_after_end_are_allowed) ... ok
 test_zero_service_duration_rejected (test_routing.RoutingTests.test_zero_service_duration_rejected) ... ok
+test_bad_day_and_constant_vehicle_statistics_are_not_filtered_out (test_stress.StressTests.test_bad_day_and_constant_vehicle_statistics_are_not_filtered_out) ... ok
+test_factor_one_matches_the_worked_example (test_stress.StressTests.test_factor_one_matches_the_worked_example) ... ok
+test_invalid_nominal_plan_is_not_stress_tested (test_stress.StressTests.test_invalid_nominal_plan_is_not_stress_tested) ... ok
+test_modified_scenarios_or_a_different_input_are_rejected (test_stress.StressTests.test_modified_scenarios_or_a_different_input_are_rejected) ... ok
+test_saved_scenarios_are_repeatable_and_do_not_change_inputs (test_stress.StressTests.test_saved_scenarios_are_repeatable_and_do_not_change_inputs) ... ok
+test_scenarios_exist_before_solving_and_no_routing_occurs_during_execution (test_stress.StressTests.test_scenarios_exist_before_solving_and_no_routing_occurs_during_execution) ... ok
+test_traffic_changes_clocks_including_depot_return_and_continues_after_lateness (test_stress.StressTests.test_traffic_changes_clocks_including_depot_return_and_continues_after_lateness) ... ok
+test_window_start_and_return_boundaries_keep_the_checker_tolerance (test_stress.StressTests.test_window_start_and_return_boundaries_keep_the_checker_tolerance) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.044s
+Ran 21 tests in 0.766s
 
 OK

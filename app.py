@@ -13,22 +13,24 @@ def _():
     import marimo as mo
     import polars as pl
     from routing.cli import solve_instance
-    from routing.data import _convert as validate_value, load_instance
+    from routing.data import load_instance
+    from routing.stress import execute_fixed_plan
 
     project_root = Path(__file__).resolve().parent
-    return inspect, json, plt, mo, pl, solve_instance, validate_value, load_instance, project_root
+    return inspect, json, plt, mo, pl, solve_instance, execute_fixed_plan, load_instance, project_root
 
 
 @app.cell
 def _(mo):
     mo.md("""
-    # Delivery routing prototype
+    # Delivery routing decision tool
     **OM 522 · Option 3 · Capacity and delivery time windows**
 
     Assign every customer to a vehicle and choose the stop order. Reduce travel
     while respecting truck capacity, service-start windows, and driver shifts.
 
-    This notebook runs two methods and checks their exported routes independently.
+    Compare two routing methods, independently check their decisions, and examine
+    how fixed delivery plans hold up across 30 simulated traffic days.
     """)
     return
 
@@ -40,7 +42,7 @@ def _(mo):
                  "Small · 15 customers": "development_small",
                  "Medium · 45 customers": "development_medium",
                  "Large · 120 customers": "development_large"},
-        value="Small · 15 customers", label="Choose an instance", allow_select_none=False,
+        value="Medium · 45 customers", label="Choose an instance", allow_select_none=False,
     )
     rerun_button = mo.ui.button(value=0, on_click=lambda value: value + 1, label="Run both methods again")
     mo.hstack([case_selector, rerun_button], align="end")
@@ -113,7 +115,7 @@ def _(baseline_summary, improved_summary, mo):
     _waiting_after = improved_summary["metrics"]["waiting_time"]
     _stop = improved_summary["stop_reason"]
     _explanation = (
-        "The search examined its allowed 30,000 candidate moves and retained the best plan reached. It did not exhaust the neighborhood."
+        f"The search examined its allowed {improved_summary['max_evaluations']:,} candidate moves and retained the best plan reached. It did not exhaust the neighborhood."
         if _stop == "evaluation_limit" else
         "The search stopped after finding no improving relocate or exchange move in a complete pass. This does not establish a global optimum."
         if _stop == "no_improving_relocate_or_exchange" else
@@ -125,7 +127,7 @@ def _(baseline_summary, improved_summary, mo):
     **{improved_summary['evaluations']:,}** candidate moves.
 
     Waiting changes from **{_waiting_before:,.3f}** to **{_waiting_after:,.3f} minutes**.
-    Discuss that operational consequence alongside the travel result. These results
+    Waiting also affects driver schedules, so consider it alongside travel savings. These results
     describe supplied test cases; performance on unseen data remains unverified.
     """)
     return
@@ -149,7 +151,7 @@ def _(mo):
 
     Both methods represent a plan as a vehicle identifier paired with an **ordered
     customer list**. The search uses a fixed order and no randomness. It stops after
-    a full unsuccessful pass or 30,000 candidate evaluations, with a 480-second
+    a full unsuccessful pass or 200,000 candidate evaluations, with a 480-second
     safety cap. It is a heuristic, not a proof of optimality.
 
     **Published source:** Bräysy & Gendreau (2005), *Vehicle Routing Problem with
@@ -247,11 +249,13 @@ def _(improved_summary, live_results, mo, pl):
         window, shift returns, and the reported times. It rebuilds all travel legs,
         including the return to the depot, and recomputes the measures.
         """),
-        "What remains for the final submission": mo.md("""
-        Run the same fixed medium-case plans through 30 saved uncertainty scenarios,
-        report late services and late returns, examine robustness and runtime,
-        and make an evidence-based recommendation. Test stronger search settings
-        on the development data. The instructor's 60-customer held-out case is unseen.
+        "What changed after the prototype": mo.md("""
+        The routing logic is unchanged. The search budget increased from 30,000 to
+        200,000 attempts because both larger development cases improved further.
+        The saved budget comparison documents this choice. The final adds 30 saved
+        common traffic days, fixed-plan execution, independent cross-checks,
+        comparison plots, and a conditional recommendation. Instructor feedback
+        was unavailable. The 60-customer held-out case remains unseen.
         """),
         "Where the search evidence is saved": mo.md(_history_path_note),
     })
@@ -259,22 +263,179 @@ def _(improved_summary, live_results, mo, pl):
 
 
 @app.cell
-def _(inspect, mo, validate_value):
-    _code = inspect.getsource(validate_value)
+def _(json, mo, project_root):
+    final_folder = project_root / "results"
+    mo.stop(not (final_folder / "stress" / "summary.json").exists(),
+            mo.callout("Run `pixi run reproduce` once to generate the final experiment results.", kind="info"))
+    final_comparison = json.loads((final_folder / "comparison" / "comparison.json").read_text())
+    stress_summary = json.loads((final_folder / "stress" / "summary.json").read_text())
+    traffic_days = json.loads((final_folder / "stress" / "scenario_results.json").read_text())
+    scenario_manifest = json.loads((final_folder / "stress" / "scenarios" / "manifest.json").read_text())
+    return final_folder, final_comparison, stress_summary, traffic_days, scenario_manifest
+
+
+@app.cell
+def _(final_comparison, final_folder, mo, pl):
+    _names = {"hand_checkable": "Hand (6)", "development_small": "Small (15)",
+              "development_medium": "Medium (45)", "development_large": "Large (120)"}
+    _rows = [{"Case": _names[r["instance"]], "Method": "Baseline" if r["method"] == "baseline" else "Local search",
+              "Feasible": r["feasible"], "Travel (min)": r["total_travel_time"],
+              "Vehicles": r["vehicles_used"], "Compute (s)": r["computation_seconds"]} for r in final_comparison]
+    mo.vstack([
+        mo.md("## Performance across all four cases"),
+        mo.ui.table(pl.DataFrame(_rows), selection=None, pagination=False, show_data_types=False,
+                    show_column_summaries=False, show_search=False,
+                    format_mapping={"Travel (min)": "{:.3f}", "Compute (s)": "{:.4f}"}),
+        mo.image((final_folder / "comparison" / "comparison.png").read_bytes()),
+        mo.md("These saved results use the same default settings as the terminal command: 200,000 candidate attempts and a 480-second safety cap. "
+              "The hand case has no improvement; larger cases provide more opportunities but can stop at the attempt limit. "
+              "Runtime varies by computer. These observations do not guarantee performance on unseen data."),
+    ])
+    return
+
+
+@app.cell
+def _(final_folder, mo, pl, scenario_manifest, stress_summary):
+    _rows = [{"Method": "Baseline" if s["method"] == "baseline" else "Local search",
+              "Mean travel": s["mean_total_travel_time"], "90th % travel": s["p90_total_travel_time"],
+              "Mean vehicles": s["mean_vehicles_used"], "90th % vehicles": s["p90_vehicles_used"],
+              "Days with violations": f"{s['scenarios_with_violations']} / {s['scenarios']}",
+              "Late services": s["total_late_services"], "Late returns": s["total_late_returns"]} for s in stress_summary]
+    mo.vstack([
+        mo.md(f"""
+        ## What happens when traffic changes?
+
+        **Same 30 saved days, same fixed plans.** This experiment always uses the
+        **medium case (45 customers)**, independently of the instance selector above.
+        Both methods face exactly the same travel factor on each day. No customer
+        changes vehicles, no stop order changes, and no additional truck is called.
+
+        **Assumption:** a positive lognormal factor per day, with population mean
+        **1.10** (10% longer travel on average) and coefficient of variation **0.15**
+        (standard deviation is 15% of the mean). Seed **{scenario_manifest['seed']}**.
+        Some days are faster. The sample average factor is
+        **{scenario_manifest['sample_mean_factor']:.3f}**; 30 draws need not average exactly 1.10.
+        This assumption is illustrative; no real traffic observations were supplied.
+
+        Each vehicle leaves at its shift start. We recalculate arrival, waiting,
+        service start, departure and depot return. **Every late service and every
+        late return counts**, and execution continues after a violation.
+        """),
+        mo.ui.table(pl.DataFrame(_rows), selection=None, pagination=False, show_data_types=False,
+                    show_column_summaries=False, show_search=False,
+                    format_mapping={"Mean travel": "{:.3f}", "90th % travel": "{:.3f}",
+                                    "Mean vehicles": "{:.0f}", "90th % vehicles": "{:.0f}"}),
+        mo.md("The 90th percentile is an upper-tail summary: roughly 90% of simulated days fall at or below it. "
+              "We use linear interpolation at position `(n-1) × 0.90`. Failed days remain in every statistic. "
+              "Late-service and late-return columns count individual events across all 30 days."),
+        mo.image((final_folder / "stress" / "per_scenario.png").read_bytes()),
+        mo.image((final_folder / "stress" / "reliability.png").read_bytes()),
+        mo.callout("All 60 executions were independently recalculated. A day with late deliveries is an experiment outcome; "
+                   "it is not a claim that the stressed route satisfies its windows.", kind="info"),
+        mo.md("**Interpretation limit:** multiplying every travel leg by one common positive factor preserves the travel ranking. "
+              "The travel plot alone cannot establish robustness; compare the violation counts. "
+              "Vehicle counts stay constant because each plan is fixed."),
+    ])
+    return
+
+
+@app.cell
+def _(mo):
+    traffic_day = mo.ui.slider(start=1, stop=30, step=1, value=1, label="Saved traffic day", show_value=True)
+    traffic_method = mo.ui.dropdown({"Baseline": "baseline", "Local search": "improved"}, value="Local search",
+                                    label="Fixed plan", allow_select_none=False)
+    mo.vstack([mo.md("### Inspect one traffic day"), mo.hstack([traffic_day, traffic_method])])
+    return traffic_day, traffic_method
+
+
+@app.cell
+def _(final_folder, mo, pl, traffic_day, traffic_days, traffic_method):
+    _row = next(r for r in traffic_days if r["scenario_id"] == traffic_day.value and r["method"] == traffic_method.value)
+    traffic_stops = pl.read_csv(final_folder / "stress" / "stops.csv").filter(
+        (pl.col("scenario_id") == traffic_day.value) & (pl.col("method") == traffic_method.value))
+    traffic_returns = pl.read_csv(final_folder / "stress" / "returns.csv").filter(
+        (pl.col("scenario_id") == traffic_day.value) & (pl.col("method") == traffic_method.value))
+    traffic_vehicle = mo.ui.dropdown(traffic_returns["vehicle_id"].to_list(),
+                                     value=traffic_returns["vehicle_id"][0], label="Traffic-day vehicle", allow_select_none=False)
+    mo.vstack([
+        mo.md(f"**Day {traffic_day.value} · travel factor {_row['travel_factor']:.3f}.** "
+              f"Every planned travel leg is multiplied by this factor, including the return to the depot."),
+        mo.hstack([mo.stat(f"{_row['total_travel_time']:.3f}", label="Travel minutes", bordered=True),
+                   mo.stat(str(_row["late_services"]), label="Late services", bordered=True),
+                   mo.stat(str(_row["late_returns"]), label="Late returns", bordered=True)], widths="equal"),
+        traffic_vehicle,
+    ])
+    return traffic_stops, traffic_returns, traffic_vehicle
+
+
+@app.cell
+def _(mo, pl, traffic_returns, traffic_stops, traffic_vehicle):
+    _stops = traffic_stops.filter(pl.col("vehicle_id") == traffic_vehicle.value).select(
+        "customer_id", "arrival", "window_start", "window_end", "service_start", "departure", "window_margin")
+    _route = traffic_returns.filter(pl.col("vehicle_id") == traffic_vehicle.value).to_dicts()[0]
+    mo.vstack([
+        mo.md(f"**{traffic_vehicle.value}** returns at **{_route['return_time']:.3f}**; shift ends at **{_route['shift_end']}**. "
+              "A negative window margin below means service starts late."),
+        mo.ui.table(_stops, selection=None, pagination=False, show_data_types=False,
+                    show_column_summaries=False, show_search=False,
+                    format_mapping={c: "{:.3f}" for c in ("arrival", "service_start", "departure", "window_margin")}),
+    ])
+    return
+
+
+@app.cell
+def _(final_folder, mo, stress_summary):
+    _recommendation = (final_folder / "recommendation.md").read_text().split("\n\n")[1]
+    _before, _after = stress_summary
+    _saving = _before["mean_total_travel_time"] - _after["mean_total_travel_time"]
+    mo.vstack([
+        mo.md(f"""
+        ## Recommendation and its limits
+
+        **{_recommendation}**
+
+        The mean simulated travel saving is **{_saving:.3f} minutes per day**.
+        Days with a late service or return change from
+        **{_before['scenarios_with_violations']}/30** to **{_after['scenarios_with_violations']}/30**.
+        Neither travel savings nor fewer vehicles can compensate for unacceptable
+        missed delivery windows. The travel objective does not optimize waiting,
+        paid driver hours, or on-time reliability.
+
+        **What would change the recommendation?** Real traffic with different
+        variability or localized disruption, uncertain service times, or a stricter
+        requirement for zero missed windows. Those conditions require new testing
+        and may call for more schedule buffer or a risk-aware method.
+
+        These are 30 artificial scenarios, not evidence about rare real-world events.
+        The method is a local-search heuristic; a global optimum and performance
+        on the instructor's unseen case remain unverified.
+        """),
+    ])
+    return
+
+
+@app.cell
+def _(execute_fixed_plan, inspect, mo):
+    _code = inspect.getsource(execute_fixed_plan)
     mo.vstack([
         mo.md("""
         ## Component example
 
-        **Input type checking.** An early exploratory loader converted all numeric
-        columns to decimals. That would accept demand `7.5` even though the published
-        format requires an integer. The revised loader distinguishes integers from
-        general numbers and gives a file-and-column error. The automated test
-        `test_fractional_integer_is_rejected` checks this correction.
+        **Fixed-plan execution.** Keep vehicle assignments and stop order, but
+        recompute every clock under the saved traffic factor. Original planned
+        arrival times are predictions, so they cannot be reused as actual outcomes.
 
-        The example below shows how the loader distinguishes whole-number demand
-        from decimal travel times.
+        **Design issue clarified:** the routing method's feasibility function stops
+        at the first missed window. That is suitable for rejecting a candidate,
+        but it cannot measure all violations on a stressed day. This separate
+        execution loop continues through late stops and counts the depot return.
+
+        **How it was checked:** factor 1 reproduces the supplied worked example.
+        A hand-calculated two-stop case at factor 3 reaches A at 15, B at 42,
+        and the depot at 67: two late services and one late return.
+        All 60 scenario executions also agree with the independent checker.
         """),
-        mo.accordion({"Show the type-checking function": mo.md("```python\n" + _code + "\n```")}),
+        mo.accordion({"Show the fixed-plan execution function": mo.md("```python\n" + _code + "\n```")}),
     ])
     return
 

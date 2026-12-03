@@ -1,0 +1,54 @@
+[
+  {
+    "instance": "development_medium",
+    "max_evaluations": 30000,
+    "total_travel_time": 1167.546,
+    "vehicles_used": 8,
+    "waiting_time": 2050.234,
+    "service_time": 550.0,
+    "customers_served": 45,
+    "evaluations": 30000,
+    "stop_reason": "evaluation_limit",
+    "computation_seconds": 0.10610479200840928,
+    "independent_check": "PASS"
+  },
+  {
+    "instance": "development_medium",
+    "max_evaluations": 200000,
+    "total_travel_time": 1095.472,
+    "vehicles_used": 8,
+    "waiting_time": 2097.121,
+    "service_time": 550.0,
+    "customers_served": 45,
+    "evaluations": 52906,
+    "stop_reason": "no_improving_relocate_or_exchange",
+    "computation_seconds": 0.19043649999366608,
+    "independent_check": "PASS"
+  },
+  {
+    "instance": "development_large",
+    "max_evaluations": 30000,
+    "total_travel_time": 3200.921,
+    "vehicles_used": 23,
+    "waiting_time": 5777.549,
+    "service_time": 1483.0,
+    "customers_served": 120,
+    "evaluations": 30000,
+    "stop_reason": "evaluation_limit",
+    "computation_seconds": 0.10561412500101142,
+    "independent_check": "PASS"
+  },
+  {
+    "instance": "development_large",
+    "max_evaluations": 200000,
+    "total_travel_time": 2987.722,
+    "vehicles_used": 21,
+    "waiting_time": 5429.179,
+    "service_time": 1483.0,
+    "customers_served": 120,
+    "evaluations": 200000,
+    "stop_reason": "evaluation_limit",
+    "computation_seconds": 0.7116208749939688,
+    "independent_check": "PASS"
+  }
+]

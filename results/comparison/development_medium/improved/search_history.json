@@ -328,5 +328,71 @@
     "travel_before": 1172.2080000000005,
     "travel_after": 1167.5460000000005,
     "saving": 4.662000000000006
+  },
+  {
+    "move": "relocate C008: V08 -> V07, position 4",
+    "travel_before": 1167.5460000000005,
+    "travel_after": 1166.5840000000005,
+    "saving": 0.9620000000000175
+  },
+  {
+    "move": "relocate C009: V04 -> V08, position 1",
+    "travel_before": 1166.5840000000005,
+    "travel_after": 1146.9020000000005,
+    "saving": 19.681999999999988
+  },
+  {
+    "move": "relocate C027: V10 -> V07, position 2",
+    "travel_before": 1146.9020000000005,
+    "travel_after": 1144.6190000000006,
+    "saving": 2.2830000000000155
+  },
+  {
+    "move": "relocate C041: V07 -> V10, position 2",
+    "travel_before": 1144.6190000000006,
+    "travel_after": 1143.2060000000006,
+    "saving": 1.4129999999999825
+  },
+  {
+    "move": "relocate C006: V11 -> V04, position 5",
+    "travel_before": 1143.2060000000006,
+    "travel_after": 1143.0280000000007,
+    "saving": 0.17799999999994043
+  },
+  {
+    "move": "relocate C044: V04 -> V11, position 8",
+    "travel_before": 1143.0280000000007,
+    "travel_after": 1139.6450000000007,
+    "saving": 3.383000000000038
+  },
+  {
+    "move": "exchange C019 (V06) with C009 (V08)",
+    "travel_before": 1139.6450000000007,
+    "travel_after": 1125.9770000000008,
+    "saving": 13.66799999999995
+  },
+  {
+    "move": "exchange C019 (V08) with C043 (V09)",
+    "travel_before": 1125.9770000000008,
+    "travel_after": 1122.3580000000009,
+    "saving": 3.6189999999999998
+  },
+  {
+    "move": "relocate C045: V09 -> V08, position 2",
+    "travel_before": 1122.3580000000009,
+    "travel_after": 1104.317000000001,
+    "saving": 18.04099999999997
+  },
+  {
+    "move": "relocate C043: V08 -> V09, position 3",
+    "travel_before": 1104.317000000001,
+    "travel_after": 1104.277000000001,
+    "saving": 0.040000000000020464
+  },
+  {
+    "move": "relocate C032: V09 -> V08, position 1",
+    "travel_before": 1104.277000000001,
+    "travel_after": 1095.472000000001,
+    "saving": 8.805000000000007
   }
 ]
